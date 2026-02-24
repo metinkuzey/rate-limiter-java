@@ -1,0 +1,21 @@
+server:
+  port: ${APP_PORT:8080}
+
+spring:
+  application:
+    name: java-rate-limiter-token-bucket
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+rate-limiter:
+  backend: ${RATE_LIMITER_BACKEND:in-memory}
+  capacity: ${RATE_LIMITER_CAPACITY:5}
+  refill-tokens: ${RATE_LIMITER_REFILL_TOKENS:5}
+  refill-period-seconds: ${RATE_LIMITER_REFILL_PERIOD_SECONDS:60}
+
+logging:
+  level:
+    root: INFO
+    com.metinkuzey.ratelimiter: INFO

@@ -1,0 +1,27 @@
+name: Day03 CI
+
+on:
+  push:
+    paths:
+      - 'day03/**'
+  pull_request:
+    paths:
+      - 'day03/**'
+
+jobs:
+  test-day03:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: day03
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run tests
+        run: mvn -B -q -DskipTests=false test

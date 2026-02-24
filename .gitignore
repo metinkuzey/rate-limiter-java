@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.DS_Store
+*.log
+.m2/
+prompt.txt
+day03-README.md
